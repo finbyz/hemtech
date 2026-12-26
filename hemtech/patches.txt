@@ -1,4 +1,5 @@
 [pre_model_sync]
+hemtech.patches.shrink_company_custom_fields
 
 [post_model_sync]
 hemtech.patches.add_skip_stock_validation_in_pcv
