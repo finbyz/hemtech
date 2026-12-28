@@ -95,6 +95,7 @@ override_doctype_class = {
 	"Stock Entry": "hemtech.hemtech.override.doctype.stock_entry.StockEntry",
 	"Work Order":"hemtech.hemtech.override.doctype.work_order.WorkOrder",
 	"Period Closing Voucher": "hemtech.hemtech.override.doctype.period_closing_voucher.PeriodClosingVoucher",
+	"Delivery Note": "hemtech.hemtech.override.doctype.delivery_note.DeliveryNote",
 }
 override_whitelisted_methods = {
 	"frappe.core.page.permission_manager.permission_manager.get_roles_and_doctypes": "hemtech.permission.get_roles_and_doctypes",
