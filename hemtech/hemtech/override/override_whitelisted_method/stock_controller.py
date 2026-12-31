@@ -37,7 +37,8 @@ def make_quality_inspections(
 				"item_serial_no": item.get("serial_no").split("\n")[0] if item.get("serial_no") else None,
 				"batch_no": item.get("batch_no"),
 				"merge": item.get("merge"),
-				"": item.get("child_row_reference"),
+				# ERPNext's dialog sends the item row as child_row_reference, the spinning app's as docname
+				"child_row_reference": item.get("child_row_reference") or item.get("docname"),
 			}
 		)
 		quality_inspection.save()
