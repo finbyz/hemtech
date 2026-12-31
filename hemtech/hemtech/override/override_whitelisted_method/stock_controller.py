@@ -1,7 +1,7 @@
 import json
 import frappe
 from frappe import _
-from frappe.utils import flt
+from frappe.utils import cstr, flt
 
 @frappe.whitelist()
 def make_quality_inspections(
@@ -37,11 +37,21 @@ def make_quality_inspections(
 				"item_serial_no": item.get("serial_no").split("\n")[0] if item.get("serial_no") else None,
 				"batch_no": item.get("batch_no"),
 				"merge": item.get("merge"),
-				# ERPNext's dialog sends the item row as child_row_reference, the spinning app's as docname
-				"child_row_reference": item.get("child_row_reference") or item.get("docname"),
+				"child_row_reference": get_saved_row(doctype, docname, item),
 			}
 		)
 		quality_inspection.save()
 		inspections.append(quality_inspection.name)
 
 	return inspections
+
+
+def get_saved_row(doctype, docname, item):
+	"""Return the name of the item row, or None if it is not saved yet, so that ERPNext picks the row."""
+	# ERPNext's dialog sends the row as child_row_reference, the spinning app's as docname
+	row = item.get("child_row_reference") or item.get("docname")
+	if not row:
+		return None
+
+	child_doctype = frappe.get_meta(doctype).get_options("items")
+	return frappe.db.exists(child_doctype, {"name": cstr(row), "parent": docname})
