@@ -50,6 +50,9 @@ erpnext.TransactionController = class TransactionController extends erpnext.Tran
 			if (me.frm.is_new()) return {};
 			return {
 				// Finbyz Changes: no child_row_reference field (v16 addition omitted)
+				// Finbyz Changes: pass company, else Quality Inspection takes the user's default
+				// company and its reference_name filter then clears the reference
+				company: me.frm.doc.company,
 				inspection_type: inspection_type,
 				reference_type: me.frm.doc.doctype,
 				reference_name: me.frm.doc.name,
